@@ -1,0 +1,35 @@
+.hud{
+    display: flex;
+    gap: 50px;
+}
+
+.grid{
+    display: grid;
+    width: 600px;
+    height: 600px;
+    grid-template-columns: repeat(15, 40px);
+    grid-template-rows: repeat(15, 40px);
+    gap: 0px;
+    background: greenyellow;
+}
+
+.cell{
+  background: #39ab27; /* Трава */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  user-select: none;
+
+
+}
+
+.cell.wood{background:#638a07;}
+.cell.king{background: #fbc503;}
+
+
+.cell:hover{
+    transition: 0.3s ease;
+    outline: 2px black solid;
+    transform: scale(1.3);
+}
