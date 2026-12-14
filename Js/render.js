@@ -1,4 +1,9 @@
 import {map} from "./map.js"
+import { exchequer, willExchequer } from "./Resources.js";
+
+const hudWood = document.querySelector('#wood');
+const willWood = document.querySelector('#will-wood');
+const day = document.querySelector('#day');
 
 const globalMap = document.createDocumentFragment();
 
@@ -25,4 +30,24 @@ export function renderMap(){
     });
     worldScreen.append(globalMap);
     console.log(map);
+}
+
+export function renderPaintMap(x,y){
+    const div = document.querySelector(`.cell[data-y="${y}"][data-x="${x}"]`);
+    div.classList.add('sawmill');
+}
+
+export function renderHud(){
+    willWood.textContent = willExchequer.wood;
+    hudWood.textContent = exchequer.wood;
+    day.textContent = exchequer.day; 
+
+}
+
+export function skipDay(){
+    exchequer.wood += willExchequer.wood;
+    exchequer.day += 1;
+    console.log(exchequer)
+    console.log(willExchequer)
+    renderHud()
 }
