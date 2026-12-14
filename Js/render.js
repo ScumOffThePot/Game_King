@@ -1,9 +1,11 @@
 import {map} from "./map.js"
 import { exchequer, willExchequer } from "./Resources.js";
+import { sawmill, appleGarden,arrBuilders } from "./buildings.js";
 
 const hudWood = document.querySelector('#wood');
 const willWood = document.querySelector('#will-wood');
 const day = document.querySelector('#day');
+const sideBar = document.querySelector('.side-bar')
 
 const globalMap = document.createDocumentFragment();
 
@@ -21,6 +23,9 @@ export function renderMap(){
                     divMap.classList.add('wood');
                     break
                 case 2:
+                    divMap.classList.add('field');
+                    break
+                case 9:
                     divMap.classList.add('king');
                     break
 
@@ -28,9 +33,11 @@ export function renderMap(){
             globalMap.append(divMap)
         })
     });
+    forRenderBar(arrBuilders)
     worldScreen.append(globalMap);
-    console.log(map);
 }
+
+
 
 export function renderPaintMap(x,y){
     const div = document.querySelector(`.cell[data-y="${y}"][data-x="${x}"]`);
@@ -50,4 +57,18 @@ export function skipDay(){
     console.log(exchequer)
     console.log(willExchequer)
     renderHud()
+}
+
+function forRenderBar(arr){
+    arr.forEach((item) => {
+        console.log(item)
+        renderUnderBar(item.name)
+    })
+}
+
+function renderUnderBar(name){
+    const div = document.createElement('div');
+    div.classList.add(name, 'card');
+    div.textContent = name
+    sideBar.append(div);
 }

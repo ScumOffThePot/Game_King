@@ -2,6 +2,11 @@
     --panel-width: 600px;
     --panel-height: 600px;
     --side-bar-height: 100px;
+    --srift: 'Pixelify Sans', sans-serif;
+}
+
+.waiting{
+    color: #39ab27;
 }
 
 #world-srceen{
@@ -10,7 +15,7 @@
 }
 
 .hud{
-    font-family: 'Pixelify Sans', sans-serif;
+    font-family: var(--srift);
     font-size: 18px;
     display: flex;
     flex-direction: column;
@@ -34,13 +39,13 @@
   justify-content: center;
   font-size: 28px;
   user-select: none;
-
-
 }
 
 .cell.wood{background:#638a07;}
 .cell.king{background: #fbc503;}
 .cell.sawmill{background: #a3a60e; transition: 1s ease;}
+.cell.field{background: #97900f; transition: 1s ease;}
+.cell.apple-garden{background: red; transition: 1s ease;}
 
 .cell:hover{
     transition: 0.3s ease;
@@ -51,15 +56,21 @@
 /* Панель под картой для строений */
 
 .side-bar{
+    display: flex;
     background: rgb(202, 194, 194);
     width: var(--panel-width);
     height: var(--side-bar-height);
 }
 
 .card{
+    display: flex;
+    font-family: var(--srift);
     background: rgb(123, 122, 122);
     width: calc(var(--panel-width) / 6);
     height: var(--side-bar-height);
+    align-items: center;
+    justify-content: center;
+
 }
 
 .card:hover{
