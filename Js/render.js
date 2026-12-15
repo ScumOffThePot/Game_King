@@ -4,6 +4,8 @@ import { sawmill, appleGarden,arrBuilders } from "./buildings.js";
 
 const hudWood = document.querySelector('#wood');
 const willWood = document.querySelector('#will-wood');
+const hudFood = document.querySelector('#food');
+const willFood = document.querySelector('#will-food');
 const day = document.querySelector('#day');
 const sideBar = document.querySelector('.side-bar')
 
@@ -39,20 +41,25 @@ export function renderMap(){
 
 
 
-export function renderPaintMap(x,y){
+export function renderPaintMap(x,y,name){
     const div = document.querySelector(`.cell[data-y="${y}"][data-x="${x}"]`);
-    div.classList.add('sawmill');
+    div.classList.add(name);
 }
 
 export function renderHud(){
     willWood.textContent = willExchequer.wood;
     hudWood.textContent = exchequer.wood;
+
+    willFood.textContent = willExchequer.food;
+    hudFood.textContent = exchequer.food
+
     day.textContent = exchequer.day; 
 
 }
 
 export function skipDay(){
     exchequer.wood += willExchequer.wood;
+    exchequer.food += willExchequer.food
     exchequer.day += 1;
     console.log(exchequer)
     console.log(willExchequer)

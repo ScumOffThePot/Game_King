@@ -1,6 +1,6 @@
 import { renderPaintMap, renderHud } from "./render.js";
 import { exchequer, willExchequer } from "./Resources.js";
-import { sawmill } from "./buildings.js";
+import { appleGarden, sawmill } from "./buildings.js";
 
 export const map = [
     [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
@@ -23,7 +23,12 @@ export const map = [
 export function addBuilding(name,x,y){
     switch (name){
         case 'sawmill':
-            if(check(x,y)){
+            if(check(x,y,name)){
+                renderPaintMap(x,y,name);
+            }
+            break
+        case 'apple-garden':
+            if(check(x,y,name)){
                 renderPaintMap(x,y,name);
             }
             break
@@ -32,18 +37,28 @@ export function addBuilding(name,x,y){
     }
 }
 
-function check(x,y){
-    if(map[y][x] === 1 && exchequer.wood >= sawmill.cost){
-        map[y][x] = 3;
-        sawmill.count += 1;
-        willExchequer.wood = sawmill.count * sawmill.timberHarvesting;
-        exchequer.wood = exchequer.wood - sawmill.cost;
-        console.log(sawmill);
-        renderHud();
-        return true
-    }
-    else{
-        return console.log('Невозможно построить не на клетке леса')
+function check(x,y,name){
+    switch (name){
+        case 'sawmill':
+            if(map[y][x] === 1 && exchequer.wood >= sawmill.cost){
+                map[y][x] = 3;
+                sawmill.count += 1;
+                willExchequer.wood = sawmill.count * sawmill.timberHarvesting;
+                exchequer.wood = exchequer.wood - sawmill.cost;
+                renderHud();
+                return true
+            }
+            break
+        case 'apple-garden':
+            if(map[y][x] === 2 && exchequer.wood >= appleGarden.cost){
+                map[y][x] = 4;
+                appleGarden.count += 1;
+                willExchequer.food = appleGarden.count * appleGarden.appleHarvesting;
+                exchequer.wood = exchequer.wood - appleGarden.cost;
+                renderHud();
+                return true
+            }
+            break
     }
 
 }
