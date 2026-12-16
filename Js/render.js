@@ -8,6 +8,7 @@ const hudFood = document.querySelector('#food');
 const willFood = document.querySelector('#will-food');
 const day = document.querySelector('#day');
 const sideBar = document.querySelector('.side-bar')
+const nightOverlay = document.querySelector('.night-overlay')
 
 const globalMap = document.createDocumentFragment();
 
@@ -50,6 +51,7 @@ export function renderHud(){
     willWood.textContent = willExchequer.wood;
     hudWood.textContent = exchequer.wood;
 
+    //Добавление будующей еды в худ + обновление на текущее еду после скипа дня
     willFood.textContent = willExchequer.food;
     hudFood.textContent = exchequer.food
 
@@ -57,13 +59,26 @@ export function renderHud(){
 
 }
 
-export function skipDay(){
+function night(){
+    return new Promise((resolve) => {
+        nightOverlay.classList.add('active')
+        setTimeout(() => {
+            renderHud()
+        },800)
+        setTimeout(() => {
+            nightOverlay.classList.remove('active')
+        }, 1600)
+        setTimeout(() => {
+            resolve();
+        },2400)
+    })
+}
+
+export async function skipDay(){
     exchequer.wood += willExchequer.wood;
     exchequer.food += willExchequer.food
     exchequer.day += 1;
-    console.log(exchequer)
-    console.log(willExchequer)
-    renderHud()
+    await night();
 }
 
 function forRenderBar(arr){

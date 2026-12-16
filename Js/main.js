@@ -21,13 +21,12 @@ appleGarden.addEventListener('click', () => {
 
 
 worldGrid.addEventListener('click', (event) => {
+    const point = event.target
     if(isActiveSawmill){
-        const point = event.target
         isActiveAppleGarden = false
         addBuilding('sawmill', point.dataset.x, point.dataset.y)
     }
     if(isActiveAppleGarden){
-        const point = event.target
         isActiveSawmill = false
         addBuilding('apple-garden', point.dataset.x, point.dataset.y)
     }

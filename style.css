@@ -78,3 +78,29 @@
     outline: 2px black solid;
     transform: scale(1.1);
 }
+
+.night-overlay{
+    position: fixed;
+    inset: 0;
+    background-color: #090c23;
+    z-index: 1000;
+
+    /* Центрируем текст */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 32px;
+    font-family: sans-serif;
+
+    /* Скрываем по умолчанию и блокируем клики, пока не видно */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease-in-out;
+}  
+
+.night-overlay.active{
+    opacity: 1;
+    pointer-events: all;
+}
+
