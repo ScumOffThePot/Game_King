@@ -14,4 +14,12 @@ export const appleGarden = {
     name: 'apple-garden',
 }
 
-export const arrBuilders = [sawmill,appleGarden]
+export const quarry = {
+    cost: 50,
+    level: 1,
+    stoneHarvesting: 25,
+    count: 0,
+    name: 'quarry',
+}
+
+export const arrBuilders = [sawmill,appleGarden,quarry]

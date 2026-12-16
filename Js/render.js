@@ -6,6 +6,8 @@ const hudWood = document.querySelector('#wood');
 const willWood = document.querySelector('#will-wood');
 const hudFood = document.querySelector('#food');
 const willFood = document.querySelector('#will-food');
+const hudStone = document.querySelector('#stone');
+const willStone = document.querySelector('#will-stone');
 const day = document.querySelector('#day');
 const sideBar = document.querySelector('.side-bar')
 const nightOverlay = document.querySelector('.night-overlay')
@@ -23,12 +25,18 @@ export function renderMap(){
             divMap.classList.add('cell');
             switch (col){
                 case 1:
-                    divMap.classList.add('wood');
+                    divMap.classList.add('forest');
                     break
                 case 2:
                     divMap.classList.add('field');
                     break
-                case 9:
+                case 3:
+                    divMap.classList.add('stone')
+                    break
+                case 4:
+                    divMap.classList.add('water')
+                    break
+                case 20:
                     divMap.classList.add('king');
                     break
 
@@ -55,6 +63,9 @@ export function renderHud(){
     willFood.textContent = willExchequer.food;
     hudFood.textContent = exchequer.food
 
+    willStone.textContent = willExchequer.stone;
+    hudStone.textContent = exchequer.stone;
+
     day.textContent = exchequer.day; 
 
 }
@@ -64,10 +75,10 @@ function night(){
         nightOverlay.classList.add('active')
         setTimeout(() => {
             renderHud()
-        },800)
+        },100)
         setTimeout(() => {
             nightOverlay.classList.remove('active')
-        }, 1600)
+        }, 100)
         setTimeout(() => {
             resolve();
         },2400)
@@ -77,13 +88,13 @@ function night(){
 export async function skipDay(){
     exchequer.wood += willExchequer.wood;
     exchequer.food += willExchequer.food
+    exchequer.stone += willExchequer.stone
     exchequer.day += 1;
     await night();
 }
 
 function forRenderBar(arr){
     arr.forEach((item) => {
-        console.log(item)
         renderUnderBar(item.name)
     })
 }

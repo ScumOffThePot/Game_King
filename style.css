@@ -41,11 +41,14 @@
   user-select: none;
 }
 
-.cell.wood{background:#638a07;}
-.cell.king{background: #fbc503;}
+.cell.forest{background:#638a07;}
 .cell.sawmill{background: #a3a60e; transition: 1s ease;}
+.cell.king{background: #fbc503;}
 .cell.field{background: #97900f; transition: 1s ease;}
 .cell.apple-garden{background: red; transition: 1s ease;}
+.cell.stone{background: rgb(209, 199, 199);}
+.cell.quarry{background: rgb(120, 116, 116); transition: 1s ease;}
+.cell.water{background: rgb(39, 170, 227);}
 
 .cell:hover{
     transition: 0.3s ease;
