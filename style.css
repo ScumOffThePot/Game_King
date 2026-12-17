@@ -77,9 +77,9 @@
 }
 
 .card:hover{
-    transition: 1s ease;
+    transition: 1.5s ease;
     outline: 2px black solid;
-    transform: scale(1.1);
+    transform: scale(1.1) rotate(-360deg); /* Прикольная фича с rotate(-360deg) -> Разворот на 360 градусов */
 }
 
 .night-overlay{

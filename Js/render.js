@@ -56,6 +56,9 @@ export function renderPaintMap(x,y,name){
 }
 
 export function renderHud(){
+    // for(let key in willExchequer){
+    //     console.log(key);
+    // }
     willWood.textContent = willExchequer.wood;
     hudWood.textContent = exchequer.wood;
 
@@ -86,9 +89,9 @@ function night(){
 }
 
 export async function skipDay(){
-    exchequer.wood += willExchequer.wood;
-    exchequer.food += willExchequer.food
-    exchequer.stone += willExchequer.stone
+    for(let key in willExchequer){
+        exchequer[key] += willExchequer[key];
+    }
     exchequer.day += 1;
     await night();
 }
@@ -102,6 +105,7 @@ function forRenderBar(arr){
 function renderUnderBar(name){
     const div = document.createElement('div');
     div.classList.add(name, 'card');
+    div.dataset.building = name
     div.textContent = name
     sideBar.append(div);
 }
